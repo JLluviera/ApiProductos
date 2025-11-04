@@ -85,7 +85,13 @@ namespace ApiProductos.Controllers
             }
 
             prodMod.Nombre = prod.Nombre;
-            prodMod.Precio = prod.
+            prodMod.Precio = prod.Precio;
+            prodMod.UpdatedAt = DateTime.Now.ToString();
+
+            _context.Update(prodMod);
+            _context.SaveChanges();
+
+            return Ok("Mod correctamente");
         }
     }
 }
